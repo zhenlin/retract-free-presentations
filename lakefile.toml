@@ -1,0 +1,22 @@
+name = "retractFreePresentations"
+defaultTargets = ["RetractFree", "Challenge", "Solution"]
+
+[leanOptions]
+weak.linter.mathlibStandardSet = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "3b556f815b813d7d43e156c4ffc2c07abb413ce0"
+
+# The proof.
+[[lean_lib]]
+name = "RetractFree"
+
+# The statements, for a reader to audit. The proofs here are deliberately missing.
+[[lean_lib]]
+name = "Challenge"
+
+# The same statements, proved from `RetractFree`.
+[[lean_lib]]
+name = "Solution"

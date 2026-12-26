@@ -1,0 +1,141 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Retract-free presentations of presentable objects"
+  description: >-
+    Let κ ≤ κ' be regular cardinals and let C be a locally κ-presentable category. We prove that an
+    object in C is κ'-presentable if and only if it is the colimit of a diagram of κ-presentable
+    objects indexed by a category with fewer than κ' morphisms. It is easy to see that a
+    κ'-presentable object is a retract of such a colimit, and the content of the theorem is that the
+    retract can be removed, for all regular κ ≤ κ', without assuming that κ is sharply smaller than
+    κ'. The indexing category is not claimed to be κ-filtered. The statement is Remark 1.30(2) in
+    the book by Adámek and Rosický on locally presentable and accessible categories, which refers to
+    the book by Makkai and Paré on accessible categories for the proof. How the cited pages yield
+    the statement has been questioned, and Barton gave a proof by the fat small object argument in
+    2019. The proof formalised here instead adapts Makkai and Paré's proof of their Proposition
+    2.3.11, by adjoining to the diagram the colimits of suitable κ-small parts of it.
+  authors:
+    - "Zhen Lin Low"
+  responsible_maintainers:
+    - "Zhen Lin Low"
+  license: "CC0-1.0"
+
+sources:
+  - title: "Locally presentable and accessible categories"
+    authors: ["Jiří Adámek", "Jiří Rosický"]
+    id: "https://doi.org/10.1017/CBO9780511600579"
+    type: "book"
+    location: "Remark 1.30"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Source of the statement, for μ > λ; the case of equality is trivial. The book proves only the
+      version with a split quotient, and refers to Makkai and Paré, pp. 35–37, for the full statement.
+  - title: "Accessible categories: the foundations of categorical model theory"
+    authors: ["Michael Makkai", "Robert Paré"]
+    id: "https://doi.org/10.1090/conm/104"
+    type: "book"
+    location: "Proposition 2.3.11 (pp. 25–29); Lemma 2.5.2 (pp. 35–37)"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Our treatment of the idempotent adapts Claim 1 in the proof of Proposition 2.3.11, which
+      concerns κ-filtered diagrams and κ sharply smaller than κ'. Lemma 2.5.2 appears on the pages
+      cited by Adámek and Rosický; its statement does not bound the size of the diagram. Pages 35 and
+      37 were consulted, and p. 36 was not. Rosický proposed Proposition 2.3.11 as the correct
+      reference, and withdrew this when the use of filteredness in its proof was pointed out; see
+      https://mathoverflow.net/a/325332.
+  - title: "Answer to: μ-presentable object as μ-small colimit of λ-presentable objects"
+    authors: ["Reid Barton"]
+    id: "https://mathoverflow.net/a/325293"
+    type: "web discussion"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves the same result with the fat small object argument of Makkai, Rosický and Vokřínek. The
+      question, https://mathoverflow.net/q/325278, records the doubt about the cited proof.
+  - title: "Lokal präsentierbare Kategorien"
+    authors: ["Peter Gabriel", "Friedrich Ulmer"]
+    id: "https://doi.org/10.1007/BFb0059396"
+    type: "book"
+    location: "Satz 7.6 and 7.7(e)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      An early version with retracts, for an arbitrary regular generating set. The authors remark that
+      they know of no example (under a condition on the category) in which the retract is needed. The
+      present theorem does not settle that question for arbitrary generating sets.
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4/blob/3b556f815b813d7d43e156c4ffc2c07abb413ce0/Mathlib/CategoryTheory/Presentable/StrongGenerator.lean"
+    relationship: "builds-on"
+    note: >-
+      Mathlib supplies all the definitions. It also proves that presentable objects are the closure of
+      a strong generator under small colimits, which is an iterated closure and not a single colimit.
+  - id: "https://github.com/leanprover-community/mathlib4/blob/3b556f815b813d7d43e156c4ffc2c07abb413ce0/Mathlib/CategoryTheory/Presentable/Uniformization.lean"
+    relationship: "other"
+    note: >-
+      Mathlib's version for accessible categories, which has a retract and assumes that one cardinal is
+      sharply smaller than the other. It is not used here.
+
+classification:
+  arxiv: ["math.CT"]
+  msc2020: ["18C35", "18A30"]
+
+status:
+  scope: "The theorem described above, in both directions. The general theory is Mathlib's."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "RetractFree.exists_iso_colimit"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "RetractFree.isCardinalPresentable_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-6"]
+      framework: "Claude Code"
+      tool_setup: "Lean 4 with Mathlib, compiled locally."
+      prompting_notes: >-
+        The author asked about the status of the retract-free statement, and then asked for the proof
+        that the model proposed to be formalised.
+    - method: "agent"
+      models: ["claude-haiku-5-5"]
+      framework: "Claude Code"
+      tool_setup: "Sub-agents that read and summarised related papers. They wrote no Lean."
+  notes: >-
+    The proof was proposed by Claude in conversation with the author, and the Lean code and the
+    documentation were written by Claude. The author posed the problem, directed the work and supplied
+    the pages of Makkai and Paré, which showed how close the proof is to theirs. The model may have met
+    the relevant literature in its training data.
+
+fidelity:
+  divergences: >-
+    The book states the result for μ > λ, and we also allow equality. Cardinals lie in a universe w,
+    and C has objects and morphisms in arbitrary universes, subject to being locally w-small.
+
+review:
+  status: "unchecked"
+  notes: "No human has reviewed the Lean proof. It was checked by Lean and by Lean's comparator."
+
+alignment:
+  namespace: "RetractFree"
+  statements:
+    - source: "Adámek and Rosický, Remark 1.30(2)"
+      lean: "RetractFree.exists_iso_colimit"
+      module: "Solution"
+      status: "proved"
+    - source: "Adámek and Rosický, Remark 1.30(1) and (2)"
+      lean: "RetractFree.isCardinalPresentable_iff"
+      module: "Solution"
+      status: "proved"
