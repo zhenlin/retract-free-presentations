@@ -9,17 +9,22 @@ It is easy to see that a κ'-presentable object is a *retract* of such a colimit
 The point is that the retract is unnecessary, for all regular κ ≤ κ'.
 The indexing category is not claimed to be κ-filtered.
 
+- **Note:** *Retract-free presentations of presentable objects*, [hexagon:2612.08811](https://hexagonmath.org/2612.08811). Section 3 follows the Lean proof step by step. The note writes λ for κ'.
+- **Registry entry:** [PALOMAR-2027-01-01-000162](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000162&version=1), for version 1.0.0.
+- **Archive:** version 1.0.0 is at [10.5281/zenodo.25671509](https://doi.org/10.5281/zenodo.25671509).
+
+The Lean code has not changed since version 1.0.0.
+
 ## Background
 
 The theorem is Remark 1.30 in the book by Adámek and Rosický [AR].
 For the elimination of the retract, they refer to pp. 35–37 of the book by Makkai and Paré [MP].
-Those pages contain Lemma 2.5.2, whose statement does not bound the size of the diagram that it produces, and [how it gives the result has been questioned](https://mathoverflow.net/q/325278).
+Those pages contain Lemma 2.5.2. Neither its statement nor its proof bounds the size of the diagram that it produces, and [how it gives the result has been questioned](https://mathoverflow.net/q/325278).
 [Reid Barton](https://mathoverflow.net/a/325293) gave a proof in 2019, by the fat small object argument.
 
 The proof here is different.
 It adapts Claim 1 in the proof of [MP, Proposition 2.3.11], which concerns κ-filtered diagrams and assumes that κ is sharply smaller than κ'.
 We do not know whether the additional step has appeared before.
-We have not been able to consult p. 36 of [MP].
 
 ## Files
 

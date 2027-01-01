@@ -42,8 +42,8 @@ sources:
     note: >-
       Our treatment of the idempotent adapts Claim 1 in the proof of Proposition 2.3.11, which
       concerns κ-filtered diagrams and κ sharply smaller than κ'. Lemma 2.5.2 appears on the pages
-      cited by Adámek and Rosický; its statement does not bound the size of the diagram. Pages 35 and
-      37 were consulted, and p. 36 was not. Rosický proposed Proposition 2.3.11 as the correct
+      cited by Adámek and Rosický; neither its statement nor its proof bounds the size of the diagram.
+      Rosický proposed Proposition 2.3.11 as the correct
       reference, and withdrew this when the use of filteredness in its proof was pointed out; see
       https://mathoverflow.net/a/325332.
   - title: "Answer to: μ-presentable object as μ-small colimit of λ-presentable objects"
